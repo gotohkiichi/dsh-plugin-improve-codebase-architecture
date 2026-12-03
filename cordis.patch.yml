@@ -1,0 +1,6 @@
+# improve-codebase-architecture: one Host plugin, no Client bundle.
+# The plugin registers the /improve-codebase-architecture command, its two tools,
+# and a session-scoped system prompt section from lib/index.js.
+- insert:
+    - id: improve-codebase-architecture
+      name: 'dsh-plugin-improve-codebase-architecture'

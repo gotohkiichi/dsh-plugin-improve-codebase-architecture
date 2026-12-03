@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "改进代码库架构",
+    "description": "新增 /improve-codebase-architecture：扫描代码库中可深化之处（浅模块），把自包含的 HTML 报告写到 docs/architecture-reviews/，再把你选中的候选逐步追问成可执行的决策。全程不改动你的代码。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}

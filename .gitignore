@@ -1,0 +1,4 @@
+node_modules/
+docs/architecture-reviews/
+*.log
+.DS_Store

@@ -1,0 +1,54 @@
+{
+  "name": "dsh-plugin-improve-codebase-architecture",
+  "version": "0.1.0",
+  "description": "Find deepening opportunities in a codebase, write a self-contained HTML architecture report, then grill the candidate you pick.",
+  "type": "module",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "lib",
+    "locale",
+    "docs",
+    "assets",
+    "screenshots.json",
+    "icon.svg",
+    "cordis.patch.yml",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "architecture",
+    "codebase-design",
+    "deep-modules"
+  ],
+  "license": "MIT",
+  "author": "gotohkiichi",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gotohkiichi/dsh-plugin-improve-codebase-architecture.git"
+  },
+  "homepage": "https://github.com/gotohkiichi/dsh-plugin-improve-codebase-architecture#readme",
+  "bugs": {
+    "url": "https://github.com/gotohkiichi/dsh-plugin-improve-codebase-architecture/issues"
+  },
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

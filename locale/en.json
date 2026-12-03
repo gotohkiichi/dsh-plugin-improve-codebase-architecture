@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Improve codebase architecture",
+    "description": "Adds /improve-codebase-architecture to review the codebase for shallow modules worth deepening, write a self-contained HTML report to docs/architecture-reviews/, then turn the candidate you pick into a decision. Read-only on your code.",
+    "detail": "docs/DETAIL.md"
+  }
+}

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" fill="none" role="img" aria-label="Three wide shallow modules on the left become one tall deep module behind a dashed seam on the right">
+  <!-- before: three wide, flat modules -->
+  <g stroke="#c2625a" stroke-width="2.2">
+    <rect x="40" y="74" width="210" height="26" rx="6" />
+    <rect x="40" y="112" width="210" height="26" rx="6" />
+    <rect x="40" y="150" width="210" height="26" rx="6" />
+  </g>
+
+  <!-- the move -->
+  <path d="M272 125h36" stroke="#8e8e88" stroke-width="2" stroke-linecap="round" />
+  <path d="M302 119l7 6-7 6" stroke="#8e8e88" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- after: one tall, deep module, with its seam above it -->
+  <rect x="330" y="56" width="96" height="34" rx="6" stroke="#57876f" stroke-width="2" stroke-dasharray="6 5" />
+  <rect x="330" y="108" width="96" height="84" rx="8" fill="#57876f" fill-opacity="0.16" stroke="#57876f" stroke-width="2.6" />
+  <path d="M354 150h48" stroke="#57876f" stroke-width="2.2" stroke-linecap="round" />
+  <path d="M354 166h30" stroke="#57876f" stroke-width="2.2" stroke-linecap="round" stroke-opacity="0.55" />
+
+  <!-- the wider shallow caller that stays put -->
+  <rect x="452" y="150" width="150" height="26" rx="6" stroke="#c2625a" stroke-width="2.2" />
+
+  <!-- folded-away complexity: a few marks the deep module now owns -->
+  <g stroke="#57876f" stroke-width="1.8" stroke-linecap="round" stroke-opacity="0.45">
+    <path d="M348 214h60" />
+    <path d="M348 228h42" />
+    <path d="M348 242h52" />
+  </g>
+</svg>
