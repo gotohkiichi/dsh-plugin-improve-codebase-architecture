@@ -114,13 +114,13 @@ check('command steered the agent once', steered.length === 1)
 check('steered message is a notice, not a fake user bubble', steered[0].source?.form === 'notice' && steered[0].source?.kind === 'improve-codebase-architecture')
 
 const explore = section.text({ agent })
-check('explore section is injected', explore.includes('deepening opportunities'))
+check('explore section is injected', explore.includes('可深化之处'))
 check('explore section carries the scope', explore.includes('src/api'))
-check('explore section forbids editing code', explore.includes('read-only on the codebase'))
+check('explore section forbids editing code', explore.includes('只读'))
 check('explore section names the render tool', explore.includes('render_architecture_report'))
-check('explore section forbids component/service/API/boundary', explore.includes('Do NOT use: component, service, API, boundary'))
-check('explore section numbers its final steps without gaps', explore.includes('4. When the user answers, call'))
-check('explore section handles the empty case', explore.includes('do not call `ask_user_question` with no options'))
+check('explore section forbids component/service/API/boundary', explore.includes('不要用这些词：组件、服务、API、边界'))
+check('explore section numbers its final steps without gaps', explore.includes('4. 用户回答后，用他选中的候选调用'))
+check('explore section handles the empty case', explore.includes('不要在没有任何选项的情况下调用 `ask_user_question`'))
 check('report tool visible while exploring', (await reportTool.options.when({ agent })) === true)
 check('deepen tool visible while exploring', (await deepenTool.options.when({ agent })) === true)
 
@@ -167,9 +167,9 @@ check('report tool now hidden', (await reportTool.options.when({ agent })) === f
 check('deepen tool still visible', (await deepenTool.options.when({ agent })) === true)
 
 const drill = section.text({ agent })
-check('drill section replaced the explore section', drill.includes('grilling phase'))
+check('drill section replaced the explore section', drill.includes('追问阶段'))
 check('drill section names the picked candidate', drill.includes('Collapse three pagination helpers'))
-check('drill section keeps the vocabulary rule', drill.includes('Do NOT use: component, service, API, boundary'))
+check('drill section keeps the vocabulary rule', drill.includes('不要用这些词：组件、服务、API、边界'))
 check('drill section ends in exit_plan_mode', drill.includes('exit_plan_mode'))
 
 // --- off resets everything.
@@ -190,9 +190,9 @@ check('off leaves an untouched plan mode alone', recorded.planModeSets.length ==
 const agent2 = { session: { id: 'session-2' }, steer: () => {} }
 await command.handler({ agent: agent2, rawInput: '--no-report' })
 const quiet = section.text({ agent: agent2 })
-check('--no-report forbids the render tool', quiet.includes('Do NOT call render_architecture_report'))
+check('--no-report forbids the render tool', quiet.includes('不要调用 render_architecture_report'))
 check('--no-report still asks the pick question', quiet.includes('ask_user_question'))
-check('--no-report numbers its final steps 1..3', quiet.includes('3. When the user answers, call') && !quiet.includes('4. When the user answers'))
+check('--no-report numbers its final steps 1..3', quiet.includes('3. 用户回答后，用他选中的候选调用') && !quiet.includes('4. 用户回答后'))
 
 console.log(`\nreport written to: ${written.path}`)
 console.log(failed === 0 ? 'ALL PASS' : `${failed} FAILED`)

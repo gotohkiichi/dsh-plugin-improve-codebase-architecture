@@ -71,8 +71,8 @@ const checks = [
   ['three cards', (html.match(/class="card"/g) ?? []).length === 3],
   ['inline svg', /<svg class="diagram"/.test(html)],
   ['badges', /badge strong/.test(html) && /badge exploring/.test(html) && /badge speculative/.test(html)],
-  ['recommendation', /Top recommendation/.test(html)],
-  ['legend under the diagram', /<figcaption>Wide flat = shallow/.test(html)],
+  ['recommendation', /首要建议/.test(html)],
+  ['legend under the diagram', /<figcaption>宽扁 = 浅/.test(html)],
   ['timestamp is formatted, not raw ISO', /<span>2026-12-03 \d\d:\d\d<\/span>/.test(html) && !/\.000Z/.test(html)],
   ['diagram ids are unique per card', (html.match(/id="dgm-pagination-seam-title"/g) ?? []).length === 1],
   ['file chips keep the full path in title', /title="src\/api\/users\.ts"/.test(html)],
@@ -95,7 +95,7 @@ console.log(`${escaped ? 'ok  ' : 'FAIL'} escaping`)
 
 // Empty review must render the honest empty state, not an empty page.
 const empty = renderReport({ title: 'Nothing', candidates: [] })
-const emptyOk = /No candidate survived the deletion test/.test(empty)
+const emptyOk = /没有候选通过删除测试/.test(empty)
 if (!emptyOk) failed += 1
 console.log(`${emptyOk ? 'ok  ' : 'FAIL'} empty state`)
 
@@ -106,7 +106,7 @@ const many = renderReport({
     title: `Candidate ${index + 1}`, strength: 'Strong', problem: 'p', solution: 's',
   })),
 })
-const manyOk = /Showing the first 20 of 25 candidates/.test(many) && (many.match(/class="card"/g) ?? []).length === 20
+const manyOk = /共 25 个候选，这里只显示前 20 个/.test(many) && (many.match(/class="card"/g) ?? []).length === 20
 if (!manyOk) failed += 1
 console.log(`${manyOk ? 'ok  ' : 'FAIL'} candidate cap is disclosed`)
 
@@ -128,7 +128,7 @@ const cjk = renderReport({
 })
 const cjkName = /<text class="d-name"[^>]*>([^<]*)<\/text>/.exec(cjk)?.[1] ?? ''
 const cjkWidth = [...cjkName].reduce((total, character) => total + (/[\u4e00-\u9fff]/u.test(character) ? 2 : 1), 0)
-const cjkOk = /lang="zh"/.test(cjk) && cjkName.endsWith('…') && cjkWidth <= 20
+const cjkOk = /lang="zh-CN"/.test(cjk) && cjkName.endsWith('…') && cjkWidth <= 20
 if (!cjkOk) failed += 1
 console.log(`${cjkOk ? 'ok  ' : 'FAIL'} CJK labels are clipped by width (${cjkWidth} units: ${cjkName})`)
 

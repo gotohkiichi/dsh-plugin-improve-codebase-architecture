@@ -1,7 +1,7 @@
 {
   "name": "dsh-plugin-improve-codebase-architecture",
   "version": "0.1.0",
-  "description": "Find deepening opportunities in a codebase, write a self-contained HTML architecture report, then grill the candidate you pick.",
+  "description": "找出代码库里值得深化的地方，写一份自包含的 HTML 架构报告，再把选中的候选追问成一个决定。",
   "type": "module",
   "main": "./lib/index.js",
   "exports": {
